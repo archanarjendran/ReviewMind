@@ -1,0 +1,104 @@
+
+review,sentiment
+"The product quality is amazing and I love it",positive
+"Excellent product and very fast delivery",positive
+"Really happy with this purchase",positive
+"Great quality and excellent customer service",positive
+"I am satisfied with the product",positive
+"The product is wonderful and useful",positive
+"Absolutely love this product",positive
+"Very good experience and fast shipping",positive
+"This is the best product I have purchased",positive
+"Fantastic performance and great value",positive
+"The quality exceeded my expectations",positive
+"Highly recommended product",positive
+"Beautiful design and excellent features",positive
+"Works perfectly and looks great",positive
+"Very impressed with the product",positive
+"Superb quality and reliable performance",positive
+"Customer support was very helpful",positive
+"Quick delivery and excellent packaging",positive
+"Great product for the price",positive
+"I would definitely buy this again",positive
+"The product is terrible and disappointing",negative
+"Very poor quality and bad service",negative
+"I hate this product",negative
+"Delivery was very slow and frustrating",negative
+"Not worth the money",negative
+"The product stopped working after one day",negative
+"Very unhappy with this purchase",negative
+"Poor experience and terrible quality",negative
+"The product is completely useless",negative
+"Extremely disappointed with the quality",negative
+"Customer service was very rude",negative
+"Product arrived damaged and broken",negative
+"Poor performance and unreliable",negative
+"I regret buying this product",negative
+"Very bad experience overall",negative
+"The product does not work properly",negative
+"Terrible packaging and delayed delivery",negative
+"Waste of money and time",negative
+"Would not recommend this product",negative
+"The quality is worse than expected",negative
+"The product is okay",neutral
+"Average quality and average performance",neutral
+"It is neither good nor bad",neutral
+"The product arrived yesterday",neutral
+"Nothing special about this product",neutral
+"It works as expected",neutral
+"Delivery took three days",neutral
+"An ordinary product with basic features",neutral
+"The product has some useful features",neutral
+"The quality is acceptable",neutral
+"It is a standard product",neutral
+"The packaging is simple",neutral
+"The product is available in different colors",neutral
+"Performance is normal",neutral
+"The product meets basic requirements",neutral
+"It has a few features",neutral
+"The design is simple and basic",neutral
+"The product is similar to other products",neutral
+"Delivery was completed as scheduled",neutral
+"Overall the experience was average",neutral
+
+"good","positive"
+"excellent","positive"
+"not bad","positive"
+"very nice product","positive"
+"worth buying","positive"
+"happy with the purchase","positive"
+"great product","positive"
+"love the quality","positive"
+"amazing experience","positive"
+"fast delivery and good quality","positive"
+"the product is really good","positive"
+"perfect product","positive"
+"highly satisfied","positive"
+"good value for money","positive"
+"better than expected","positive"
+"bad","negative"
+"poor","negative"
+"very disappointing","negative"
+"not worth buying","negative"
+"waste of money","negative"
+"worst product ever","negative"
+"quality is very poor","negative"
+"completely unhappy","negative"
+"delivery was disappointing","negative"
+"the product is useless","negative"
+"not satisfied with the purchase","negative"
+"poor value for money","negative"
+"broken product","negative"
+"very frustrating experience","negative"
+"definitely not recommended","negative"
+"average","neutral"
+"okay","neutral"
+"normal product","neutral"
+"nothing special","neutral"
+"decent product","neutral"
+"acceptable quality","neutral"
+"works normally","neutral"
+"basic product","neutral"
+"standard quality","neutral"
+"as expected","neutral"
+

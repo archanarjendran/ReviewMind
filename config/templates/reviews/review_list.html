@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <a href="{% url 'export_reviews' %}" class="btn btn-success">
+    <i class="bi bi-download me-2"></i>
+    Export CSV
+</a>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, .05);
+        }
+
+        .brand {
+            color: #2563eb;
+            font-weight: 800;
+        }
+
+        .review-text {
+            max-width: 480px;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence-badge {
+            display: inline-block;
+            background: #eaf1ff;
+            color: #2563eb;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table th {
+            white-space: nowrap;
+            color: #374151;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        @media (max-width: 768px) {
+            .main-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+            <h3 class="brand">ReviewMind</h3>
+            <h4 class="fw-bold">Customer Reviews</h4>
+
+            <p class="text-muted mb-0">
+                Manage your customer feedback and AI sentiment analysis.
+            </p>
+        </div>
+
+        <a href="{% url 'add_review' %}" class="btn btn-primary">
+            + Add Review
+        </a>
+
+    </div>
+
+    <!-- Success Messages -->
+    {% if messages %}
+        {% for message in messages %}
+
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+
+        {% endfor %}
+    {% endif %}
+    <form method="GET" class="row g-3 mb-4">
+
+    <div class="col-md-6">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search by product name..."
+            value="{{ search_query }}"
+        >
+    </div>
+
+    <div class="col-md-3">
+        <select name="sentiment" class="form-select">
+            <option value="">All Sentiments</option>
+
+            <option value="positive"
+                {% if sentiment_filter == 'positive' %}selected{% endif %}>
+                Positive
+            </option>
+
+            <option value="negative"
+                {% if sentiment_filter == 'negative' %}selected{% endif %}>
+                Negative
+            </option>
+
+            <option value="neutral"
+                {% if sentiment_filter == 'neutral' %}selected{% endif %}>
+                Neutral
+            </option>
+        </select>
+    </div>
+
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search me-1"></i> Search
+        </button>
+
+        <a href="{% url 'review_list' %}" class="btn btn-outline-secondary">
+            Reset
+        </a>
+    </div>
+
+</form>
+
+    <!-- Reviews Card -->
+    <div class="main-card">
+
+        {% if reviews %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product</th>
+                            <th>Customer Feedback</th>
+                            <th>Sentiment</th>
+                            <th>Confidence</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for review in reviews %}
+
+                            <tr>
+
+                                <!-- Product -->
+                                <td class="fw-semibold">
+                                    {{ review.product_name }}
+                                </td>
+
+                                <!-- Customer Feedback -->
+                                <td class="review-text">
+                                    {{ review.review_text }}
+                                </td>
+
+                                <!-- Sentiment -->
+                                <td>
+
+                                    {% if review.sentiment == 'positive' %}
+
+                                        <span class="badge text-bg-success">
+                                            Positive
+                                        </span>
+
+                                    {% elif review.sentiment == 'negative' %}
+
+                                        <span class="badge text-bg-danger">
+                                            Negative
+                                        </span>
+
+                                    {% elif review.sentiment == 'neutral' %}
+
+                                        <span class="badge text-bg-warning">
+                                            Neutral
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge text-bg-secondary">
+                                            Pending
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Confidence Percentage -->
+                                <td>
+
+                                    {% if review.confidence_display != "Not available" %}
+
+                                        <span class="confidence-badge">
+                                            {{ review.confidence_display }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            Not available
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Date -->
+                                <td>
+                                    {{ review.created_at|date:"d M Y" }}
+                                </td>
+
+                                <!-- Delete -->
+                                <td>
+
+                                    <form method="POST"
+                                          action="{% url 'delete_review' review.id %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this review?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <!-- Empty State -->
+            <div class="text-center py-5">
+
+                <h5>No reviews added yet.</h5>
+
+                <p class="text-muted">
+                    Add your first customer review to get started.
+                </p>
+
+                <a href="{% url 'add_review' %}"
+                   class="btn btn-primary">
+                    Add First Review
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Back to Dashboard -->
+    <div class="mt-4">
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
